@@ -27,12 +27,12 @@ export function Presenters() {
                   sizes="(max-width: 768px) 78vw, 22vw"
                   className={
                     card.mysterious
-                      ? "absolute h-[200%] w-auto max-w-none brightness-50"
-                      : "absolute h-[200%] w-auto max-w-none"
+                      ? "absolute h-[190%] w-auto max-w-none brightness-75"
+                      : "absolute h-[190%] w-auto max-w-none"
                   }
                   style={{ left: card.crop.left, top: card.crop.top }}
                 />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black via-black/25 to-black/20" />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black from-10% via-black/35 to-black/10" />
                 {card.mysterious ? (
                   <span
                     lang="en"

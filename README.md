@@ -1,22 +1,34 @@
 # پلازا شو / PLAZA SHOW
 
-صفحهٔ تیزر مجموعهٔ خودرویی پلازا شو. فارسی، راست‌به‌چپ، و آمادهٔ جایگزینی تاریخ پخش، پوستر و نشانی تیزر.
+صفحهٔ تیزر مجموعهٔ خودرویی «پلازا شو»: نقد و بررسی، تست، چالش و ماجرای جاده‌ای. سایت فارسی و راست‌به‌چپ است (`dir="rtl"` `lang="fa"`) و نام انگلیسی PLAZA SHOW فقط عنصر طراحی است.
 
-## اجرا
+Plaza Show is a Persian, right-to-left teaser site for an upcoming automotive series: reviews, tests, challenges, and road trips. The English name is a design element. Launch date, marketing copy, and the poster path live in `lib/site.ts`.
+
+## Run locally / اجرای محلی
 
 ```bash
 npm install
 npm run dev
 ```
 
-ساخت نسخهٔ تولید:
+## Build and deploy / ساخت و استقرار
+
+`next.config.ts` sets `output: "standalone"`. The public site URL is baked in at build time:
+
+```bash
+NEXT_PUBLIC_SITE_URL=http://62.60.203.140 npm run build
+```
+
+The standalone server is `.next/standalone/server.js`. Copy `public` and `.next/static` next to it (the `deploy/` scripts do this). On the server, systemd runs that process on `127.0.0.1:3000` and nginx reverse-proxies port 80. See `deploy/README.txt` and `deploy/server-setup.sh`. No password is stored in this repo.
+
+`output` در `next.config.ts` روی `standalone` است. آدرس عمومی با `NEXT_PUBLIC_SITE_URL` هنگام ساخت داخل بیلد می‌رود. سرویس systemd برنامه را روی `127.0.0.1:3000` اجرا می‌کند و nginx پورت ۸۰ را به آن وصل می‌کند. جزئیات در `deploy/` است.
+
+ساخت معمولی برای اجرای محلی:
 
 ```bash
 npm run build
 npm start
 ```
-
-برای سروری که از بیرون SSH ندارد، بستهٔ مستقل با `output: "standalone"` ساخته می‌شود. راهنمای فارسی و اسکریپت‌ها در پوشهٔ `deploy/` هستند. آدرس عمومی هنگام ساخت با `NEXT_PUBLIC_SITE_URL` داخل بیلد می‌رود.
 
 آزمون اعتبارسنجی فرم:
 
